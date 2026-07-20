@@ -21,4 +21,16 @@ router.get("/:id", (request, response) => {
   return response.json(book);
 });
 
+router.delete("/:id", (request, response) => {
+  const deletedBook = bookService.deleteBook(request.params.id);
+
+  if (!deletedBook) {
+    return response.status(404).json({
+      message: "Book not found",
+    });
+  }
+
+  return response.status(204).send();
+});
+
 module.exports = router;

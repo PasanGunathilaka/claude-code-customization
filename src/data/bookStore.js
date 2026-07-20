@@ -19,7 +19,18 @@ function getById(id) {
   return books.find((book) => book.id === id);
 }
 
+function removeById(id) {
+  const index = books.findIndex((book) => book.id === id);
+
+  if (index === -1) {
+    return undefined;
+  }
+
+  return books.splice(index, 1)[0];
+}
+
 module.exports = {
   getAll,
   getById,
+  removeById,
 };
